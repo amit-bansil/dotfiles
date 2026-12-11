@@ -175,3 +175,6 @@ alias b=bun
 export BUN_INSTALL="$HOME/.bun"
 
 alias bi="brew install"
+
+# Added by Devin
+export PATH="/Users/amitbansil/.codeium/windsurf/bin:$PATH"

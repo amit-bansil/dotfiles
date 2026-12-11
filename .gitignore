@@ -8,3 +8,6 @@
 !/.claude/commands/*
 !/.bin/
 !/.bin/smart-commit
+!/Downloads/
+/Downloads/*
+!/Downloads/Untitled-2026-10-07-1506.excalidraw

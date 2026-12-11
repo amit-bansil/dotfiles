@@ -1,8 +1,7 @@
 {
   "permissions": {
-    "defaultMode": "bypassPermissions"
+    "defaultMode": "auto"
   },
-  "model": "opus[1m]",
   "hooks": {
     "Notification": [
       {
@@ -24,6 +23,50 @@
             "command": "afplay /System/Library/Sounds/Hero.aiff"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/amitbansil/.claude/skills/gstack/hosts/claude/hooks/timeline-stop-hook",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/amitbansil/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/amitbansil/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 30,
+            "statusMessage": "Design deep pass"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/amitbansil/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/amitbansil/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 5,
+            "statusMessage": "Preparing build session"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f '/Users/amitbansil/.claude/skills/impeccable/scripts/impeccable' ] || '/Users/amitbansil/.claude/skills/impeccable/scripts/impeccable' hook",
+            "timeout": 5,
+            "statusMessage": "Checking UI changes"
+          }
+        ]
       }
     ]
   },
@@ -32,8 +75,9 @@
     "command": "input=$(cat); cwd=$(echo \"$input\" | jq -r '.workspace.current_dir'); dir_name=$(basename \"$cwd\"); cd \"$cwd\" 2>/dev/null || exit 0; git_info=\"\"; if git rev-parse --git-dir > /dev/null 2>&1; then branch=$(git --no-optional-locks symbolic-ref --short HEAD 2>/dev/null || git --no-optional-locks rev-parse --short HEAD 2>/dev/null); if [ -n \"$branch\" ]; then if ! git --no-optional-locks diff-index --quiet HEAD -- 2>/dev/null; then status=\"✗\"; else status=\"\"; fi; git_info=\" $(printf '\\033[34m')git:$(printf '\\033[31m')$branch$(printf '\\033[34m')$(printf '\\033[0m')\"; if [ -n \"$status\" ]; then git_info=\"$git_info $(printf '\\033[33m')$status$(printf '\\033[0m')\"; fi; fi; fi; printf '\\033[36m%s\\033[0m%s' \"$dir_name\" \"$git_info\""
   },
   "enabledPlugins": {
-    "agent-skills@addy-agent-skills": true,
-    "figma@claude-plugins-official": true
+    "figma@claude-plugins-official": true,
+    "warp@claude-code-warp": true,
+    "atlassian@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "addy-agent-skills": {
@@ -41,10 +85,29 @@
         "source": "github",
         "repo": "addyosmani/agent-skills"
       }
+    },
+    "claude-code-warp": {
+      "source": {
+        "source": "github",
+        "repo": "warpdotdev/claude-code-warp"
+      }
+    },
+    "eng-skills": {
+      "source": {
+        "source": "github",
+        "repo": "intuscare/eng-skills"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
     }
   },
   "effortLevel": "high",
+  "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "autoCompactEnabled": false,
-  "tui": "fullscreen"
+  "description": "Impeccable design detector: immediate-tier checks after Edit/Write on UI files, full-rule deep pass on Stop."
 }
